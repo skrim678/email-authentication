@@ -10,9 +10,9 @@ const Login = () => {
         e.preventDefault();
         const email =e.target.email.value;
         const password=e.target.password.value;
-
         console.log(email,password)
-
+        
+        //"নতুন Login শুরু করার আগে আগের সব error message মুছে ফেলো।"
         setError('');
 
         signInWithEmailAndPassword(auth,email,password)
@@ -25,6 +25,7 @@ const Login = () => {
          })
           .catch(error =>{
             console.log(error.message);
+            
             setError(error.message)
           })
     }
